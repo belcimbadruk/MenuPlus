@@ -1,0 +1,42 @@
+﻿@model MenuPlus.Models.Yemek
+
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card shadow border-0 rounded-3">
+        <div class="card-header bg-warning text-dark text-center fw-bold">🍳 Menüye Yeni Lezzet Ekle</div>
+        <div class="card-body">
+            <form asp-action="YemekEkle" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Kategori Seçin</label>
+                    <select asp-for="KategoriId" class="form-select" required>
+                        <option value="">-- Kategori Seçiniz --</option>
+                        @foreach (var kat in ViewBag.Kategoriler)
+                        {
+                            <option value="@kat.Id">@kat.Ad</option>
+                        }
+                    </select>
+                    <small><a asp-action="KategoriEkle" class="text-primary text-decoration-none">+ Yeni Kategori Oluştur</a></small>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Yemek / Ürün Adı</label>
+                    <input asp-for="Ad" class="form-control" placeholder="Örn: İskender Kebap" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Fiyat (TL)</label>
+                    <input asp-for="Fiyat" class="form-control" type="number" step="0.01" placeholder="0.00" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Açıklama / Malzemeler</label>
+                    <textarea asp-for="Aciklama" class="form-control" rows="2" placeholder="Ürün detayları..."></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Görsel (Resim) URL</label>
+                    <input asp-for="GorselUrl" class="form-control" placeholder="https://... resim linki yapıştırın" />
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-warning fw-bold text-dark">Yemeği Menüye Ekle</button>
+                    <a asp-action="Index" class="btn btn-secondary btn-sm">Panele Geri Dön</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
